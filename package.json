@@ -1,18 +1,18 @@
 {
 	"homepage": "https://enghalih.github.io/mediara",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"preinstall": "npx npm-force-resolutions",
-		"dev": "npx @tailwindcss/cli -i ./src/assets/css/tailwind.css -o ./src/assets/css/style.css --watch",
-		"build:css": "npx @tailwindcss/cli -i ./src/assets/css/tailwind.css -o ./src/assets/css/style.css --minify",
-		"predeploy": "npm run build:css",
-		"deploy": "gh-pages -d src --dotfiles --nojekyll"
-	},
-	"dependencies": {
-		"@tailwindcss/cli": "^4.0.14"
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"predeploy": "npm run build",
+		"deploy": "gh-pages -d dist --dotfiles --nojekyll"
 	},
 	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.5",
 		"gh-pages": "^6.3.0",
-		"tailwindcss": "^4.0.14"
-	}
+		"tailwindcss": "^4.3.5",
+		"vite": "^8.4.0",
+		"vite-plugin-static-copy": "^4.1.1"
+	},
+	"type": "module"
 }

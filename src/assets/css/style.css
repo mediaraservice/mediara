@@ -754,9 +754,6 @@
   .mb-70 {
     margin-bottom: calc(var(--spacing) * 70);
   }
-  .mb-112 {
-    margin-bottom: calc(var(--spacing) * 112);
-  }
   .mb-120 {
     margin-bottom: calc(var(--spacing) * 120);
   }
