@@ -1,9 +1,8 @@
 const plexifyGsap = function(){
-  
+
   gsap.registerPlugin(
     ScrollTrigger,
     ScrollSmoother,
-    MotionPathPlugin,
     SplitText
   );
   let smoother;
@@ -13,184 +12,12 @@ const plexifyGsap = function(){
       smooth: 2,
       effects: true,
       normalizeScroll: true,
-      smoothTouch: 0.1, 
+      smoothTouch: 0.1,
     });
   }
 
-  const handleTeamHover = () => {
-    let destroyFn = null;
-
-    ScrollTrigger.matchMedia({
-      "(min-width: 567px)": () => {
-        const boxes = document.querySelectorAll(".pxl-team-list .box-item");
-        const cleanups = [];
-
-        boxes.forEach((box) => {
-          const reveal = box.querySelector(".item-image");
-          const revealImg = reveal?.querySelector(".reveal-image");
-
-          if (!reveal || !revealImg) return;
-
-          const positionElement = (ev) => {
-            const parent = ev.currentTarget;
-            const parentRect = parent.getBoundingClientRect();
-            const parentWidth = parent.offsetWidth;
-            const revealWidth = reveal.offsetWidth;
-            const mouseX = ev.clientX - parentRect.left;
-            const padding = 60;
-            const finalX = mouseX + padding;
-
-            reveal.style.top = "50%";
-            reveal.style.transform = "translateY(-50%)";
-
-            if (finalX + revealWidth > parentWidth) {
-              const rightDistance = parentWidth - mouseX;
-              reveal.style.right = `${rightDistance + padding}px`;
-              reveal.style.left = "auto";
-            } else {
-              reveal.style.left = `${finalX}px`;
-              reveal.style.right = "auto";
-            }
-          };
-
-          const showImage = () => {
-            gsap.killTweensOf(revealImg);
-            gsap.timeline()
-              .set(reveal, { opacity: 1, zIndex: 1000 })
-              .fromTo(
-                revealImg,
-                { scaleX: 0, opacity: 0, transformOrigin: "left center" },
-                { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }
-              );
-          };
-
-          const hideImage = () => {
-            gsap.killTweensOf(revealImg);
-            gsap.timeline()
-              .to(revealImg, {
-                scaleX: 0,
-                opacity: 0,
-                duration: 0.3,
-                ease: "power2.in",
-                transformOrigin: "right center",
-              })
-              .set(reveal, { opacity: 0, zIndex: "" });
-          };
-
-          const mouseEnterHandler = (e) => {
-            positionElement(e);
-            showImage();
-          };
-
-          const mouseMoveHandler = (e) => {
-            positionElement(e);
-          };
-
-          box.addEventListener("mouseenter", mouseEnterHandler);
-          box.addEventListener("mousemove", mouseMoveHandler);
-          box.addEventListener("mouseleave", hideImage);
-
-          cleanups.push(() => {
-            box.removeEventListener("mouseenter", mouseEnterHandler);
-            box.removeEventListener("mousemove", mouseMoveHandler);
-            box.removeEventListener("mouseleave", hideImage);
-          });
-        });
-
-        destroyFn = () => {
-          cleanups.forEach((fn) => fn());
-        };
-      },
-    });
-
-    return () => {
-      if (destroyFn) destroyFn();
-    };
-  };
-
-  const stickyCard = () => {
-    let cleanupFn;
-
-    ScrollTrigger.matchMedia({
-      "(min-width: 1200px)": () => {
-        const contentElements = gsap.utils.toArray(".content--sticky");
-        if (contentElements.length === 0) return;
-
-        const total = contentElements.length;
-        const triggers = [];
-        const timelines = [];
-
-        contentElements.forEach((el, index) => {
-          const isLast = index === total - 1;
-
-          if (!isLast) {
-            const pinTrigger = ScrollTrigger.create({
-              trigger: el,
-              start: "top top",
-              end: "bottom top",
-              pin: true,
-              pinSpacing: false,
-              anticipatePin: 1,
-            });
-            triggers.push(pinTrigger);
-          }
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: el,
-              start: "top top",
-              end: "+=100%",
-              scrub: true,
-            },
-          });
-
-          tl.to(
-            el,
-            {
-              ease: "none",
-              startAt: {
-                filter: "brightness(100%) contrast(100%)",
-              },
-              filter: isLast ? "none" : "brightness(60%) contrast(135%)",
-              yPercent: isLast ? 0 : -15,
-            },
-            0
-          );
-
-          const image = el.querySelector(".content-img");
-          if (image) {
-            tl.to(
-              image,
-              {
-                scale: 1.5,
-                ease: "power1.in",
-              },
-              0
-            );
-          }
-
-          timelines.push(tl);
-        });
-
-        ScrollTrigger.refresh();
-
-        cleanupFn = () => {
-          triggers.forEach((trigger) => trigger.kill());
-          timelines.forEach((tl) => tl.scrollTrigger?.kill());
-        };
-
-        return cleanupFn;
-      },
-    });
-
-    return () => {
-      if (cleanupFn) cleanupFn();
-    };
-  };
-
   const headerSticky = () => {
     const header = document.querySelector(".site-header");
-    const sidebarStickyWrap = document.querySelector(".sidebar-sticky");
 
     if (!header) return;
 
@@ -202,13 +29,6 @@ const plexifyGsap = function(){
       const shouldFix = !scrollingDown && scrollY > 0;
 
       header.classList.toggle("is-fixed", shouldFix);
-
-      if (sidebarStickyWrap) {
-        const headerHeight = header.offsetHeight || 80;
-        sidebarStickyWrap.style.top = shouldFix
-          ? `${headerHeight + 10}px`
-          : "60%";
-      }
 
       lastScroll = scrollY;
     };
@@ -260,7 +80,6 @@ const plexifyGsap = function(){
     };
   };
 
-  let cleanupSticky = null;
   const initStickyPosition = (selector = ".my-sticky", offset = 100) => {
     ScrollTrigger.matchMedia({
       "(min-width: 992px)": () => {
@@ -272,7 +91,7 @@ const plexifyGsap = function(){
 
           const spacer = document.createElement("div");
           spacer.style.position = "relative";
-          spacer.style.height = el.classList.contains("sidebar-sticky") ? 0 : `${el.offsetHeight + offset}px`;
+          spacer.style.height = `${el.offsetHeight + offset}px`;
           parent.insertBefore(spacer, el);
           spacer.appendChild(el);
 
@@ -317,11 +136,6 @@ const plexifyGsap = function(){
 
       }
     });
-  };  
-
-  const applySticky = () => {
-    if (cleanupSticky) cleanupSticky();       
-    cleanupSticky = initStickyPosition();   
   };
 
   const initVideoAnimation = () => {
@@ -379,7 +193,7 @@ const plexifyGsap = function(){
       triggers.forEach((trigger) => trigger.kill());
     };
   };
-  
+
   const customScroll = () => {
     const content = document.querySelectorAll('.custom-scroll');
 
@@ -414,25 +228,14 @@ const plexifyGsap = function(){
     });
   };
 
-	document.querySelectorAll(".sticky-update-btn").forEach((btn) => {
-		btn.addEventListener("click",() => {
-			setTimeout(() => {
-				applySticky(); 
-			}, 200); 				
-		});
-	  });
-
-
   return {
     init(){
-      handleTeamHover();
-      stickyCard();
       headerSticky();
       linkSmoothScroll();
-      applySticky();
+      initStickyPosition();
       initVideoAnimation();
       headingAnimation();
-	    customScroll();
+      customScroll();
     },
   };
 };
