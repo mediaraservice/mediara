@@ -62,19 +62,11 @@
     color: var(--color-black);
   }
 
-.word {
-  display: inline-block;
-  margin: 0 6px;
-}
 .letter {
   opacity: 0.1;
   display: inline-block;
 }
 
-.space {
-  display: inline-block;
-  width: 1.5rem;
-}
 .dark .pxl-heading-scroll-effect {
   --heading-color-1: rgba(255, 255, 255, 0.2);
 }
@@ -102,47 +94,3 @@
   overflow: hidden;
   transition: max-height 0.3s ease;
 }
-
-.arrow.rotate {
-  transform: rotate(90deg);
-  transition: transform 0.3s ease;
-}
-.gl-star-rating--stars span {
-  --gl-star-size: 20px;
-}
-#videoContainer iframe {
-  @apply max-md:h-400;
-}
-
-/* svg.progressbar {
-		@apply h-auto max-w-[200px] p-[1em] rotate-[-90deg] w-full;
-	}
-	@media only screen and (max-width: 767px) {
-	svg.progressbar {
-		@apply max-w-[500px] ;
-	}
-	}
-	svg.progressbar:nth-of-type(6n+1) circle {
-		@apply stroke-primary;
-	}
-	svg.progressbar circle.incomplete {
-		@apply opacity-[0.25];
-	}
-	svg.progressbar circle.complete {
-		@apply [stroke-dasharray:219.91148575129] [stroke-dashoffset:200px] ;
-	}
-	svg.progressbar circle {
-		@apply [fill:rgba(0,0,0,0)] [stroke-width:10];
-	}
-	svg.progressbar text {
-		@apply [fill:#000] [text-anchor:middle] text-[1em] font-normal;
-	}
-	.swiper-img-space .swiper-slide img{
-		@apply py-20;
-	} */
-	.circle {
-		@apply size-150 mx-auto mt-10 inline-block text-center relative z-1;
-	}
-	.progressbar .circle  canvas{
-		@apply rotate-[-30deg];
-	}

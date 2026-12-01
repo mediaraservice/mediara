@@ -4,9 +4,6 @@
 .pricing-wrapper.active {
     @apply bg-primary duration-300 after:opacity-100;
 }
-.pricing-wrapper.active .badge {
-    @apply inline-block;
-}
 .pricing-wrapper.active .title,
 .pricing-wrapper.active .title span{
     @apply text-white;
@@ -18,12 +15,13 @@
 .pricing-wrapper.active p {
     @apply text-white/85;
 }
-.pricing-wrapper.active .list-items li{
-    @apply text-white;
-}
-.pricing-wrapper.active .list-items li::before{
-    @apply bg-white/20 text-white bg-none;
-}
 .pricing-wrapper.active .btn{
     @apply bg-darkbtn text-white bg-none hover:bg-black;
+}
+.pricing-wrapper.active .list-items li,
+.pricing-wrapper.active .list-items i {
+    @apply text-white;
+}
+.pricing-wrapper.active .text-lightgrey {
+    @apply text-white/75;
 }

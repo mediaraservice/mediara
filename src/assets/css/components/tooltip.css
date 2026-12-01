@@ -1,0 +1,96 @@
+/*
+ * Info tooltip: <span class="info-tip"> <button class="info-tip-btn"> + <span class="info-tip-content">
+ * Shows on hover / keyboard focus (desktop) and on tap via .is-open (custom.js).
+ * custom.js sets --tip-shift (keeps it inside the viewport) and .is-below (flips under the icon).
+ */
+.info-tip {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+.info-tip-btn {
+  @apply inline-flex items-center justify-center size-20 rounded-full cursor-pointer text-sm leading-none duration-300;
+  @apply dark:text-white/50 text-black/45 hover:text-primary focus-visible:text-primary;
+}
+.info-tip-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.info-tip-content {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 60;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--tip-shift, 0px)), 4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  @apply bg-white text-dark shadow-[0_8px_30px_rgba(0,0,0,0.18)] border border-black/10;
+}
+.dark .info-tip-content {
+  @apply bg-card-light text-white/90 border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.5)];
+}
+
+/* small arrow pointing at the icon */
+.info-tip-content::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - var(--tip-shift, 0px));
+  top: 100%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top-color: #fff;
+}
+.dark .info-tip-content::after {
+  border-top-color: var(--card-light);
+}
+
+.info-tip.is-below .info-tip-content {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translate(calc(-50% + var(--tip-shift, 0px)), -4px);
+}
+.info-tip.is-below .info-tip-content::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #fff;
+}
+.dark .info-tip.is-below .info-tip-content::after {
+  border-bottom-color: var(--card-light);
+}
+
+.info-tip.is-open .info-tip-content,
+.info-tip-btn:focus-visible + .info-tip-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(calc(-50% + var(--tip-shift, 0px)), 0);
+}
+
+@media (hover: hover) {
+  .info-tip:hover .info-tip-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(calc(-50% + var(--tip-shift, 0px)), 0);
+  }
+}
+
+/* readable on the highlighted (blue) pricing card */
+.pricing-wrapper.active .info-tip-btn {
+  @apply text-white/70 hover:text-white;
+}

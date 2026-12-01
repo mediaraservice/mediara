@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig({
@@ -8,22 +9,12 @@ export default defineConfig({
   base: "./",
   plugins: [
     tailwindcss(),
-    // Classic (non-module) scripts, AJAX partials and runtime-loaded media
-    // are not bundled by Vite, so copy them to dist as-is.
+    // React is only used for the package dialog island (src/assets/react)
+    react(),
+    // Classic (non-module) scripts are not bundled by Vite, so copy them
+    // to dist as-is (structure preserved, e.g. assets/js -> dist/assets/js).
     viteStaticCopy({
-      // Directory structure is preserved (e.g. assets/js -> dist/assets/js)
-      targets: [
-        {
-          src: [
-            "assets/js",
-            "assets/vendor",
-            "assets/ajax",
-            "assets/images",
-            "assets/video",
-          ],
-          dest: ".",
-        },
-      ],
+      targets: [{ src: ["assets/js", "assets/vendor"], dest: "." }],
     }),
   ],
   server: {

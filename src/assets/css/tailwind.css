@@ -105,11 +105,6 @@
     --max-breakpoint-3xl: 1400px;
     --max-breakpoint-5xl: 1800px;
 
-    /* BACKGROUND IMAGE */
-    --background-image-noise: url(../images/noise-overlay.png);
-    --background-image-check: url(../images/svg/check-mark.svg);
-    --background-image-bg8: url(../images/background/bg8.png);
-    
     /* GRADIENT */
     --text-row-gradient: rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 100%;
     --text-row-gradient-dark: rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%;
@@ -133,13 +128,8 @@
     --radius-5xl: 40px;
 
     /* ANIMATIONS */
-    --animate-move: move 5s infinite linear;
     --animate-rotate: rotate 20s infinite linear;
-    --animate-anglerotate: anglerotate 20s linear;
-    --animate-ticker: ticker 20s linear infinite 0s normal;
     --animate-toTopFromBottom: toTopFromBottom 0.8s ease 0s 1 normal forwards running;
-    --animate-ScaleInOut: ScaleInOut 30s linear infinite;
-    --animate-bounceShake: bounceShake 1.5s ease-in-out infinite;
 }
 
  

@@ -1,168 +1,163 @@
 # AGENTS.md — Mediara Official Website
 
-> Important Note: This document serves as the primary system context, architecture reference, and operating instructions for AI coding agents working on the Mediara website codebase. Based on the Plexify Creative Agency Tailwind CSS Template (DexignZone v2.0) and customized strictly for Mediara's single-page static architecture.
+> Primary system context, architecture reference, and operating instructions for AI coding agents working on the Mediara website codebase. Originally built on the Plexify Creative Agency Tailwind CSS Template (DexignZone v2.0); the unused template pages, vendors, and assets have since been removed.
 
 ## 1. Project Overview
 
 * **Name** : Mediara Official Website
-* **Description** : A high-conversion, modern single-page static website for Mediara—a technology agency specializing in custom web applications (POS/Cashier, Livestock Management Systems), event & e-ticketing platforms, and high-impact landing pages.
-* **Goal** : Establish credibility, present real project case studies, and drive direct lead acquisition via WhatsApp consultations without relying on external ticketing platforms or complex backends.
-* **Target Users** : MSMEs / Retail / F&B, Agriculture & Livestock entrepreneurs, Service Businesses / Local Startups, and Event Organizers (Campus, Conferences, Weddings).
-* **Architecture** : Pure Static Single-Page Website (100% Frontend only, NO Backend, NO Database, NO PHP/SMTP scripts).
-* **Version** : v1.0.0 (Template base: Plexify v2.0)
+* **Description** : A high-conversion single-page website for Mediara — a web design service focused on **Landing Pages** and **Company Profile websites**, with a **Custom** option for larger needs.
+* **Goal** : Build trust, show real work, and turn visitors into WhatsApp leads. Visitors pick a package, choose add-ons, and send a pre-filled WhatsApp message.
+* **Target Users** : MSMEs (UMKM), service businesses, local brands, institutions, and individuals who need a professional website quickly and affordably.
+* **Language** : All customer-facing copy is in **Bahasa Indonesia** (`<html lang="id">`).
+* **Architecture** : Static single-page site built with Vite. No backend, no database, no PHP/SMTP. One small React island renders the package dialog.
 * **Status** : Active development
 
-## 2. Tech Stack
+## 2. Services & Pricing (content source of truth)
 
-* **Platform** : Static Web Application (Single-page client-side HTML: `src/index.html`)
-* **Markup** : Semantic HTML5 (Preserve original template markup 1:1)
-* **Styling** : Tailwind CSS v4 (`@tailwindcss/cli` v4.0.14)
-* **Font Family** : Kanit (`--font-base: "Kanit", "sans-serif"`)
-* **CSS Input File** : `src/assets/css/tailwind.css` (Theme tokens, custom color definitions)
-* **CSS Output File** : `src/assets/css/style.css` (Compiled stylesheet linked in `src/index.html`)
-* **Animation & UI Libraries (Plexify Vendor Assets)**:
-  * GSAP (`src/assets/vendor/` or CDN)
-  * Swiper JS (`src/assets/vendor/swiper/`)
-  * WOW.js & Animate.css (`src/assets/vendor/wow/`, animate styles)
-  * Template Core Script: `src/assets/js/custom.js`
-* **Contact & Leads** : Direct WhatsApp Click-to-Chat API (`https://wa.me/`) — *PHP mailer/SMTP & Google reCAPTCHA are strictly BYPASSED*.
-* **Package Manager** : npm
-* **Hosting / Deployment** : Vercel / GitHub Pages / Static CDN
+| Package | Price | Scope | CTA |
+|---|---|---|---|
+| Landing Page | Rp599.000 (shown as `Rp599rb`) | 1 page | "Pilih Paket" → opens package dialog |
+| Company Profile | Rp1.349.000 (shown as `Rp1.349rb`) | max 5 pages | "Pilih Paket" → opens package dialog |
+| Custom | by discussion | flexible | "Chat via WhatsApp" → direct WhatsApp link (no dialog) |
 
-## 3. Commands
+**Core features (every package):**
+* Design, performance & accessibility: Custom Design, Responsive Design, Interactive Elements, High Performance, Web Accessibility, Revisi 1x
+* Page sections & content: Product & Service Showcase, Portfolio & Image Gallery, Testimonial Section, FAQ Section, Contact Information & Form, Google Maps
+* Integrations & optimization: WhatsApp Integration, Social Media Integration, Basic SEO Optimization, Domain 1 tahun (`.my.id`, revealed only in the tooltip)
+
+The pricing cards show only a curated subset of these features (the ones visitors look for most). The full list is not rendered on the page.
+
+**Add-ons** (defined once in `src/assets/react/pricing-data.js`):
+
+| Add-on | Price | Notes |
+|---|---|---|
+| Dark Mode | 150.000 | |
+| Loading Animation | 100.000 | |
+| Custom Cursor | 75.000 | |
+| Google Analytics 4 | 100.000 | |
+| AI Chatbot | 500.000 | |
+| Payment Gateway | 300.000 | |
+| Multi-language | 200.000 | |
+| CMS | 250.000 | |
+| Tambah Halaman | 150.000 / halaman | Company Profile only, has a quantity field |
+| Domain .com | 200.000 | upgrade from `.my.id` |
+| Jasa Desain Eksklusif | 200.000 | original concept + mockup approved before development |
+
+**Design positioning (keep consistent everywhere):** without the design add-on, "Custom Design" means the site is tailored to the client's brand (logo, colors, style) **based on reference websites the client provides**. The *Jasa Desain Eksklusif* add-on means an **original concept designed from scratch, with a mockup the client approves before development**. Describe the process and the deliverable, not the internal tools used.
+
+**WhatsApp number:** `6282115451424` (+62 821-1545-1424). Every contact CTA uses `https://wa.me/6282115451424?text=<URL-encoded message>`.
+
+## 3. Tech Stack
+
+* **Build tool** : Vite 8 (`root: "src"`, output `dist/`, `base: "./"` for GitHub Pages sub-path)
+* **Styling** : Tailwind CSS v4 via `@tailwindcss/vite` (no separate compile step, no `style.css`)
+* **Font** : Kanit (Google Fonts)
+* **Icons** : Font Awesome 6 Free (`src/assets/icons/font-awesome`)
+* **Animation** : GSAP + ScrollTrigger + ScrollSmoother + SplitText (classic scripts in `src/assets/vendor`)
+* **Package dialog** : React 19 + `@radix-ui/react-dialog` (module entry `src/assets/react/main.jsx`, bundled by Vite with `@vitejs/plugin-react`)
+* **Site scripts** : `src/assets/js/custom.js` (menu, accordion, theme toggle, tooltips, etc.) and `src/assets/js/animation.js` (GSAP effects) — classic scripts, copied as-is to `dist` by `vite-plugin-static-copy`
+* **Deployment** : GitHub Pages via `gh-pages` (`homepage: https://enghalih.github.io/mediara`)
+
+## 4. Commands
 
 ```bash
-# 1. Install Dependencies
-npm install
-
-# 2. Development
-npm run dev           # Watch & compile Tailwind: npx @tailwindcss/cli -i ./src/assets/css/tailwind.css -o ./src/assets/css/style.css --watch
-
-# 3. Production Build
-npx @tailwindcss/cli -i ./src/assets/css/tailwind.css -o ./src/assets/css/style.css --minify
-
-# 4. Git Version Control (MANDATORY AUTO-COMMIT AFTER EVERY TASK)
-git status
-git add .
-git commit -m "[type]: concise description of change"
+npm install          # install dependencies
+npm run dev          # Vite dev server with hot reload
+npm run build        # production build to dist/
+npm run preview      # serve the built dist/ locally
+npm run deploy       # build, then publish dist/ to the gh-pages branch
 ```
 
-## 4. Project Structure
-
-Architecture: **Single-Page Application (One single customer-facing HTML file: `src/index.html`)**.
+## 5. Project Structure
 
 ```
-web-design-agency/
-├── logo.png               # Official Mediara brand logo
-├── package.json           # Node scripts and @tailwindcss/cli dependencies
-├── package-lock.json      # Locked dependencies
-├── prd_website_mediara.md # Single Source of Truth for content & copy
-├── AGENTS.md              # System instructions and AI coding guidelines
+web-mediara/
+├── vite.config.js            # root=src, React + Tailwind plugins, static copy of js/ & vendor/
+├── package.json
+├── AGENTS..md                # this file
+├── design.md                 # brand colors & visual guidelines
+├── prd_website_mediara.md    # original PRD (pricing/services section is outdated; see §2)
 └── src/
-    ├── index.html         # THE ONLY ACTIVE PAGE (All 7 sections consolidated here)
-    ├── source/            # REFERENCE ONLY: Template source files (DO NOT SERVE TO CLIENT)
-    │   ├── index.html              # Reference for Hero, Portfolio, Partner Logos, Footer
-    │   ├── services.html           # Reference for 4-Column Pricing & FAQ Accordion
-    │   └── project-management.html # Reference for Vertical Timeline Workflow
+    ├── index.html            # THE ONLY PAGE (all sections)
     └── assets/
         ├── css/
-        │   ├── tailwind.css  # SOURCE: Tailwind config & colors
-        │   └── style.css     # COMPILED: Output CSS generated by Tailwind CLI
-        ├── fonts/            # Web fonts and icon fonts
-        ├── icons/            # Template UI icons and SVG sprites
-        ├── images/           # Mockups, screenshots, photos (.webp preferred)
+        │   ├── tailwind.css          # entry: @theme tokens + imports
+        │   ├── abstract/variable.css # brand color variables
+        │   ├── base/                 # base, grid, global, keyframes, preloader
+        │   ├── components/           # btn, accordion, project-management, tooltip, package-modal
+        │   ├── layout/               # header, index (section-level effects)
+        │   └── pages/pricing.css     # pricing card states
         ├── js/
-        │   ├── custom.js     # Template animation, cursor & interactive handlers
-        │   └── ...           # Helper scripts
-        ├── vendor/           # Third-party plugins (GSAP, Swiper, Wow.js, etc.)
-        └── video/            # Background video assets
+        │   ├── custom.js             # UI handlers incl. ⓘ tooltips
+        │   └── animation.js          # GSAP ScrollSmoother & scroll effects
+        ├── react/
+        │   ├── main.jsx              # mounts the dialog into #package-dialog-root
+        │   ├── PackageDialog.jsx     # Radix Dialog: add-on checklist, total, WhatsApp link
+        │   └── pricing-data.js       # ADD-ONS DATA + WA number + Rupiah formatter
+        ├── vendor/                   # gsap, ScrollTrigger, ScrollSmoother, SplitText
+        ├── icons/font-awesome/
+        ├── images/
+        └── video/
 ```
 
-## 5. Naming Conventions
+### Page sections (`src/index.html`, in order)
+1. Hero (`#hero`) + benefit strip (4 cards with Font Awesome icons)
+2. Portfolio (`#portfolio`)
+3. Workflow timeline (`#workflow`) — 6 steps
+4. Pricing (`#pricing`) — 3 cards
+5. FAQ (`#faq`) — accordion
+6. Footer & contact (`#contact`)
 
-```
-# Files and Folders
-- Source template files : kebab-case in src/source/
-- Stylesheets           : src/assets/css/tailwind.css & src/assets/css/style.css
-- Images & Mockups      : kebab-case (e.g., pos-system.webp, livestock-dashboard.webp)
+Plus, outside `#smooth-wrapper`: `#package-dialog-root` (React mount point) and the scroll-to-top button.
 
-# Git Commits
-- feat                  : Content replacement or section copy update
-- fix                   : Path resolution, link fix, or image src correction
-- docs                  : Documentation or PRD updates
-- refactor              : Moving files to src/source/ without changing markup
-```
+## 6. How To Change Common Things
 
-## 6. Code Conventions & Strict Preservation Rules (CRITICAL)
+* **Add-on name/price/tooltip** → edit `ADDONS` in `src/assets/react/pricing-data.js` (the dialog reads only from here).
+* **Package price** → update both the visible price text in the card **and** `data-package-price` on its "Pilih Paket" button in `index.html`.
+* **Package card features** → edit the `<ul class="list-items">` items inside the card.
+* **New package with dialog** → give its button `data-package-open="<id>" data-package-name="<Name>" data-package-price="<number>"`; restrict add-ons to it with `packages: ["<id>"]` in `pricing-data.js`.
+* **WhatsApp message format** → `buildMessage()` in `PackageDialog.jsx`.
 
-> **ZERO DOM & CLASS MODIFICATION MANDATE:**
->
-> 1. **DO NOT ADD OR REMOVE ANY HTML TAGS / ELEMENTS:**
->    * The DOM structure, container wrappers, grid wrappers, and parent-child hierarchy from the original template files must remain **100% identical**.
-> 2. **DO NOT ADD, REMOVE, OR MODIFY ANY CSS CLASSES:**
->    * Do NOT touch, rename, or reorder any existing classes or Tailwind utility classes on any element.
-> 3. **STRICTLY LIMITED MODIFICATIONS ONLY:**
->    * **Text Content Only:** You may only replace the text inside existing tags (headlines, paragraphs, button labels, badge texts, pricing numbers, FAQ questions and answers).
->    * **Image Sources Only:** You may only change `src="..."` and `alt="..."` attributes (e.g., linking `logo.png` or project mockup images).
->    * **Link Href Only:** You may only change `href="..."` attributes to anchor targets (e.g. `#portfolio`) or direct WhatsApp chat URLs (`https://wa.me/...`).
+## 7. Code Conventions
 
-## 7. Component & Section Assembly Rules (Single Page: `src/index.html`)
+* **Reuse the existing design system.** Use the Tailwind tokens from `tailwind.css` (`--spacing: 1px`, so `p-40` = 40px; colors like `primary`, `dark`, `lightgrey`, `card`) and existing component classes (`btn`, `pricing-wrapper`, `custom-accordion`, …) before inventing new ones. Every UI change must work in both dark and light themes (`dark:` variants).
+* **Component CSS** goes in `src/assets/css/components/<name>.css` and is imported from `components/components.css`.
+* **Jargon needs a tooltip.** Any term a layperson may not know (SEO, CMS, FAQ, Payment Gateway, etc.) gets an ⓘ tooltip with a plain-language explanation:
+  ```html
+  <span class="info-tip"><button type="button" class="info-tip-btn" aria-label="Penjelasan SEO dasar"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button><span class="info-tip-content" role="tooltip">…</span></span>
+  ```
+  `custom.js` wires ARIA, tap-to-open on touch devices, and keeps the bubble inside the viewport (or the nearest `[data-tip-boundary]`). In React, use the `InfoTip` component in `PackageDialog.jsx`.
+* **Copy style:** Bahasa Indonesia, benefit-first, short sentences, address the reader as "Anda". Rupiah without a space (`Rp599rb`, `Rp1.349.000`). Don't promise anything the business doesn't actually deliver.
+* **Images:** always include a meaningful `alt`. Prefer `.webp` for new images.
+* **Scripts:** keep vendor and site scripts at the bottom of `<body>` in this order: gsap → ScrollTrigger → ScrollSmoother → SplitText → `animation.js` → `custom.js` → `react/main.jsx` (module).
+* **ScrollSmoother caveat:** overlays/modals must be rendered outside `#smooth-wrapper` (portal) and should pause the smoother while open (`ScrollSmoother.get().paused(true)`).
+* **Naming:** files and folders in kebab-case (React components in PascalCase).
 
-When assembling `src/index.html`, copy the exact section blocks from the source template files **as-is**, without altering any tag or class, and only swap the inner text and image sources:
+## 8. Static Architecture Rules
 
-1. **Section 1: Hero (`from src/source/index.html`)**
-   * Change logo `src` to `../logo.png` (or relative path to Mediara logo).
-   * Update text: Headline *"All-in-one solution: Web Design, Custom Systems & Event Platforms"*, sub-headline, and badge texts.
-   * Update button `href` to WhatsApp and anchor `#portfolio`.
-2. **Section 2: Portfolio Showcase (`from src/source/index.html`)**
-   * Keep original card grid structure and all classes intact.
-   * Only replace card titles, categories, description snippets, and mockup `src` attributes (POS Kasir, Manajemen Peternakan, Event & E-Ticketing, Company Profile).
-3. **Section 3: Project Workflow (`from src/source/project-management.html`)**
-   * Copy the exact vertical timeline block with its numbered nodes and classes.
-   * Only replace the step titles and descriptions with the 6 workflow steps from PRD (Analysis, Wireframing, Meet Online, Development, Testing, Handover).
-4. **Section 4: Pricing Packages (`from src/source/services.html`)**
-   * Copy the exact 4-column pricing block from `services.html` without changing any card wrapper or button classes.
-   * Only replace plan names, starting price values, and feature bullet texts (Landing Page, Company Profile, Event & E-Ticketing, Custom Business System).
-5. **Section 5: FAQ Accordion (`from src/source/services.html`)**
-   * Copy the exact accordion markup and all classes intact.
-   * Only replace question headings and accordion body text with the 6 Q&A items from PRD.
-6. **Section 6: Trusted Logos (`from src/source/index.html`)**
-   * Copy the exact lime-neon partner logo banner markup as-is.
-7. **Section 7: Footer & Contact (`from src/source/index.html`)**
-   * Keep footer structure intact. Update headline to *"Let's make something great work together."*, replace links with WhatsApp direct URL, and set logo to Mediara logo.
+* 100% static. NO backend scripts, NO database, NO Express/PHP servers, NO form backends.
+* All lead capture goes through WhatsApp click-to-chat links.
 
-## 8. Styling & Color Tokens (`src/assets/css/tailwind.css`)
+## 9. Git Rules (MANDATORY: AUTO-COMMIT AFTER EVERY TASK)
 
-All colors and fonts are already declared in `tailwind.css`. **Agents must not alter `tailwind.css` or `style.css`**. Use the existing template classes without any modification.
-
-## 9. API & Data Handling (Static Architecture)
-
-* 100% static website. NO backend scripts, NO database, NO Express/PHP/Node servers.
-* Ignore template form backend scripts (`contact.php`, `contact_smtp.php`) and Google reCAPTCHA.
-* All contact buttons use direct WhatsApp URLs:
-  `https://wa.me/<PHONE_NUMBER>?text=Halo%20Mediara...`
-
-## 10. Performance Rules
-
-* All images must have valid relative paths and `alt` attributes.
-* Vendor scripts (`assets/vendor/...`) and `assets/js/custom.js` must remain referenced at the bottom before `</body>` exactly as configured in the template.
-
-## 11. Git Rules (MANDATORY: AUTO-COMMIT AFTER EVERY TASK)
-
-> **CRITICAL RULE FOR AI AGENT:**
->
-> Immediately after updating the content of `src/index.html`, you **MUST execute a Git commit** before concluding your response.
+> Immediately after finishing a task that changes the codebase, commit the changes before concluding your response.
 
 ```bash
 git add .
-git commit -m "[type]: concise description of text and asset updates"
+git commit -m "[type]: concise description"
 ```
 
-## 12. Do Not (STRICT ENFORCEMENT)
+Commit types:
+* `feat` : new feature, section, or content/copy update
+* `fix` : bug, broken link, path, or layout fix
+* `refactor` : restructuring without changing behavior
+* `docs` : documentation or PRD updates
+* `chore` : dependencies, build config, cleanup
 
-* **DO NOT add any new HTML tags or wrappers.**
-* **DO NOT remove any existing HTML tags or structural wrappers.**
-* **DO NOT add, delete, or rename ANY CSS classes or Tailwind classes.**
-* **DO NOT touch or edit `src/assets/css/tailwind.css` or `src/assets/css/style.css`.**
-* **DO NOT install any backend dependencies or configure servers.**
-* **DO NOT leave changes uncommitted.**
+## 10. Do Not
+
+* **DO NOT** add a backend, server, or database.
+* **DO NOT** reintroduce removed template vendors (Swiper, WOW.js, Animate.css, lightGallery, etc.) unless a feature actually needs them.
+* **DO NOT** hard-code add-on prices outside `pricing-data.js`.
+* **DO NOT** ship UI that only works in one theme (dark/light) or only on desktop.
+* **DO NOT** leave changes uncommitted (see §9).
